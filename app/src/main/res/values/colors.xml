@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg_light_gray">#FFF2F2F2</color>
+    <color name="call_green">#FF4CAF50</color>
+    <color name="contacts_gray">#FFE0E0E0</color>
+    <color name="divider_gray">#FFCCCCCC</color>
+    <color name="dark_gray">#FF555555</color>
+    <color name="blue">#FF2196F3</color>
+    <color name="red">#FFF44336</color>
+</resources>

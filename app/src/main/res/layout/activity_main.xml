@@ -1,0 +1,998 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light_gray"
+    tools:context=".MainActivity">
+
+    <!-- Container for all Dialer elements -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/dialerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <!-- Top Row Suggestions -->
+        <LinearLayout
+            android:id="@+id/suggestionsArea"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:gravity="center"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvMatch1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvMatch2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/dark_gray"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btnCreateContact"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_gray"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="12dp"
+                android:text="Create new contact"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/topDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="160dp"
+            android:background="@color/divider_gray"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/displayArea"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toTopOf="@+id/keypadGrid"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topDivider">
+
+            <TextView
+                android:id="@+id/tvDisplay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:hint=""
+                android:padding="24dp"
+                android:textColor="@color/black"
+                android:textSize="36sp" />
+
+            <ImageButton
+                android:id="@+id/btnBackspace"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Backspace"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:src="@drawable/ic_backspace" />
+
+        </LinearLayout>
+
+        <GridLayout
+            android:id="@+id/keypadGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="4"
+            app:layout_constraintBottom_toTopOf="@+id/bottomActionArea"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/displayArea">
+
+            <!-- Row 1 -->
+            <LinearLayout
+                android:id="@+id/btn1"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="1" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text=" " />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn2"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="2" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="ABC" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn3"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="3" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="DEF" />
+            </LinearLayout>
+
+            <!-- Row 2 -->
+            <LinearLayout
+                android:id="@+id/btn4"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="4" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="GHI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn5"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="5" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="JKL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn6"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="6" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="MNO" />
+            </LinearLayout>
+
+            <!-- Row 3 -->
+            <LinearLayout
+                android:id="@+id/btn7"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="7" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="PQRS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn8"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="8" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="TUV" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn9"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="9" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="WXYZ" />
+            </LinearLayout>
+
+            <!-- Row 4 -->
+            <LinearLayout
+                android:id="@+id/btnStar"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="*" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btn0"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="0" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="+" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnHash"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="#" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+
+        </GridLayout>
+
+        <LinearLayout
+            android:id="@+id/bottomActionArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:id="@+id/btnRecent"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_gray"
+                android:clickable="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:gravity="center"
+                android:text="Recent"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/btnCall"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_green"
+                android:clickable="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/ic_call" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Call"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnContacts"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_gray"
+                android:clickable="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:gravity="center"
+                android:text="Contacts"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Full-screen Contacts List Container -->
+    <LinearLayout
+        android:id="@+id/contactsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_light_gray"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/tvSearchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:hint="Search contacts"
+            android:padding="16dp"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:inputType="text"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:clickable="true"
+            android:cursorVisible="false" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_gray" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvContacts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_contact" />
+
+    </LinearLayout>
+
+    <!-- Full-screen Recent List Container -->
+    <LinearLayout
+        android:id="@+id/recentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_light_gray"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="Call History"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_gray" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_contact" />
+
+    </LinearLayout>
+
+    <!-- Full-screen Create Contact Container -->
+    <LinearLayout
+        android:id="@+id/createContactContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_light_gray"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvContactTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="120dp"
+            android:text="Creating new contact"
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:paddingHorizontal="32dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:text="Name"
+                android:textColor="@color/black"
+                android:textSize="20sp" />
+
+            <EditText
+                android:id="@+id/tvInputName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_pill_white"
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:inputType="textPersonName"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:clickable="true"
+                android:cursorVisible="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:paddingHorizontal="32dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:text="Number"
+                android:textColor="@color/black"
+                android:textSize="20sp" />
+
+            <EditText
+                android:id="@+id/tvInputNumber"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_pill_white"
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:inputType="phone"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:clickable="true"
+                android:cursorVisible="false" />
+        </LinearLayout>
+
+        <GridLayout
+            android:id="@+id/formKeypadGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:columnCount="3"
+            android:rowCount="4"
+            android:visibility="gone">
+
+            <!-- Row 1 -->
+            <LinearLayout
+                android:id="@+id/btnF1"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="1" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text=" " />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF2"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="2" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="ABC" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF3"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="3" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="DEF" />
+            </LinearLayout>
+
+            <!-- Row 2 -->
+            <LinearLayout
+                android:id="@+id/btnF4"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="4" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="GHI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF5"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="5" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="JKL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF6"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="6" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="MNO" />
+            </LinearLayout>
+
+            <!-- Row 3 -->
+            <LinearLayout
+                android:id="@+id/btnF7"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="7" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="PQRS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF8"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="8" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="TUV" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF9"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="9" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="WXYZ" />
+            </LinearLayout>
+
+            <!-- Row 4 -->
+            <LinearLayout
+                android:id="@+id/btnFStar"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="*" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnF0"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="0" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="+" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnFHash"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="#" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+
+        </GridLayout>
+
+        <TextView
+            android:id="@+id/btnSaveContact"
+            android:layout_width="200dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/bg_pill_green"
+            android:gravity="center"
+            android:text="Save Contact"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="false"
+            android:focusableInTouchMode="false" />
+
+    </LinearLayout>
+
+    <!-- Full-screen In-Call Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/inCallContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <!-- Caller ID Area (1/4th from top) -->
+        <LinearLayout
+            android:id="@+id/callerIdArea"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvCallStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calling..."
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvCallTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="00:00"
+                android:textColor="@color/dark_gray"
+                android:textSize="20sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvInCallName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Name"
+                android:textColor="@color/black"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvInCallNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="1234567890"
+                android:textColor="@color/dark_gray"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Call Actions Area -->
+        <LinearLayout
+            android:id="@+id/callActionsArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/callerIdArea">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="32dp">
+
+                <TextView
+                    android:id="@+id/btnMute"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_gray"
+                    android:gravity="center"
+                    android:text="Mute"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnSpeaker"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_gray"
+                    android:gravity="center"
+                    android:text="Speaker"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnHold"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_gray"
+                    android:gravity="center"
+                    android:text="Hold"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnInCallKeypad"
+                android:layout_width="200dp"
+                android:layout_height="60dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_pill_gray"
+                android:gravity="center"
+                android:text="Keypad"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Disconnect Button (1/4th from below) -->
+        <TextView
+            android:id="@+id/btnDisconnect"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginHorizontal="64dp"
+            android:layout_marginBottom="120dp"
+            android:background="@drawable/bg_pill_red"
+            android:gravity="center"
+            android:text="Disconnect"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Full-screen Incoming Call Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/incomingCallContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <!-- Caller Info Area (Centered) -->
+        <LinearLayout
+            android:id="@+id/incomingCallerInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@+id/incomingCallActions"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed">
+
+            <TextView
+                android:id="@+id/tvIncomingName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Caller Name"
+                android:textColor="@color/black"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvIncomingNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="1234567890"
+                android:textColor="@color/dark_gray"
+                android:textSize="24sp" />
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:id="@+id/incomingCallActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/incomingCallerInfo"
+            app:layout_constraintVertical_bias="0.2">
+
+            <TextView
+                android:id="@+id/btnAnswer"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_green"
+                android:gravity="center"
+                android:text="Answer"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnIgnore"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_red"
+                android:gravity="center"
+                android:text="Ignore"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnHide"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_gray"
+                android:gravity="center"
+                android:text="Hide"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- SIM Selection Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/simSelectionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvSimTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="120dp"
+            android:text="Select SIM"
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/simOptionsArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="32dp"
+            app:layout_constraintTop_toBottomOf="@id/tvSimTitle">
+
+            <TextView
+                android:id="@+id/btnSim1"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_pill_gray"
+                android:gravity="center"
+                android:text="SIM 1"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSim2"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:background="@drawable/bg_pill_gray"
+                android:gravity="center"
+                android:text="SIM 2"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- In-Call Keypad Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/inCallKeypadContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvInCallKeypadTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:text="Keypad"
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvDtmfDigits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:textColor="@color/dark_gray"
+            android:textSize="32sp"
+            app:layout_constraintTop_toBottomOf="@id/tvInCallKeypadTitle" />
+
+        <GridLayout
+            android:id="@+id/inCallKeypadGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="4"
+            app:layout_constraintBottom_toTopOf="@+id/btnBackFromKeypad"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDtmfDigits">
+
+            <!-- Grid content will be similar to main keypad -->
+            <LinearLayout
+                android:id="@+id/btnK1"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="1" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text=" " />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK2"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="2" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="ABC" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK3"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="3" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="DEF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK4"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="4" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="GHI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK5"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="5" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="JKL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK6"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="6" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="MNO" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK7"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="7" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="PQRS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK8"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="8" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="TUV" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK9"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="9" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="WXYZ" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnKStar"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="*" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnK0"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="0" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="+" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnKHash"
+                style="@style/KeypadButtonStyle">
+                <TextView style="@style/KeypadPrimaryTextStyle" android:text="#" />
+                <TextView style="@style/KeypadSecondaryTextStyle" android:text="—" />
+            </LinearLayout>
+        </GridLayout>
+
+        <TextView
+            android:id="@+id/btnBackFromKeypad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="64dp"
+            android:background="@drawable/bg_pill_gray"
+            android:paddingHorizontal="48dp"
+            android:paddingVertical="16dp"
+            android:text="Back"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
