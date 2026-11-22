@@ -52,7 +52,7 @@ PhoneDialer is designed with a focus on accessibility, voice interaction, intell
 ### Build & Run
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/PhoneDialer.git
+   git clone https://github.com/Priyanshu-Bahuguna/PhoneDialer.git
    cd PhoneDialer
    ```
 2. **Open in Android Studio**:
@@ -66,6 +66,3 @@ PhoneDialer is designed with a focus on accessibility, voice interaction, intell
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
